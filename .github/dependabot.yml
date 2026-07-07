@@ -12,6 +12,12 @@ updates:
         patterns:
           - "*"
 
+    # Never propose major bumps for composer packages. Framework/library majors
+    # are breaking and must be applied deliberately, not via an automated PR.
+    # Minor/patch updates are still picked up.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
@@ -22,3 +28,9 @@ updates:
       npm-dependencies:
         patterns:
           - "*"
+    # Never propose major bumps for npm packages. Framework/library majors
+    # are breaking and must be applied deliberately, not via an automated PR.
+    # Minor/patch updates are still picked up.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
